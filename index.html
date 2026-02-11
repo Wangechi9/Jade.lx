@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jade, My Galentine 💜</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #D8BFD8, #E6E6FA);
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  /* Bubbles */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    background: rgba(255, 255, 255, 0.7);
+    animation: float 15s linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(1);}
+    100% { transform: translateY(-100px) scale(1.5);}
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    color: #800080;
+    margin-top: 50px;
+    z-index: 2;
+    position: relative;
+  }
+
+  h2 {
+    text-align:center;
+    color:#9932CC;
+    font-family:'Pacifico', cursive;
+    font-size:1.8em;
+    margin-top:20px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .hidden { display: none; }
+
+  .photos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    z-index:2;
+    position: relative;
+  }
+
+  .photo-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 30px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  .photo-card:hover {
+    transform: scale(1.05);
+  }
+
+  .photo-card img {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .photo-card p {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: #4B0082;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    margin: 50px 0;
+    z-index: 2;
+    position: relative;
+  }
+
+  button {
+    font-size: 1.5em;
+    padding: 15px 30px;
+    margin: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    z-index: 2;
+    position: relative;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #yes { background: #9932CC; color: white; }
+  #no { background: #BA55D3; color: white; }
+
+  #message {
+    font-size: 1.8em;
+    margin-top: 30px;
+    color: #4B0082;
+    text-align: center;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 9999;
+  }
+
+  /* Final note */
+  #final-note {
+    margin: 50px;
+    padding: 30px;
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 25px;
+    text-align: center;
+    font-size: 1.4em;
+    color: #800080;
+    line-height: 1.6em;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 2;
+    position: relative;
+  }
+
+  /* Lyric floating effect */
+  .lyric {
+    position: absolute;
+    font-size: 1.2em;
+    font-style: italic;
+    color: #FF69B4;
+    animation: floatLyric 12s linear infinite;
+    z-index:2;
+  }
+
+  @keyframes floatLyric {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-50px) rotate(360deg); }
+  }
+
+  /* Floating traits */
+  .trait {
+    position: absolute;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #FF69B4;
+    opacity: 0.8;
+    animation: floatTrait 12s linear infinite;
+    z-index:2;
+  }
+
+  @keyframes floatTrait {
+    0% { transform: translateY(0px); opacity:0.7; }
+    50% { transform: translateY(-50px); opacity:1; }
+    100% { transform: translateY(0px); opacity:0.7; }
+  }
+
+  /* VIP ribbon at bottom */
+  #vip-ribbon {
+    position:absolute;
+    width:100%;
+    bottom:10px;
+    text-align:center;
+    font-size:2em;
+    color:#FF69B4;
+    font-family:'Pacifico', cursive;
+    z-index:2;
+  }
+</style>
+</head>
+<body>
+
+<!-- Bubbles -->
+<script>
+  for(let i=0;i<50;i++){
+    let bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.style.width = Math.random()*40 + 10 + 'px';
+    bubble.style.height = bubble.style.width;
+    bubble.style.left = Math.random()*window.innerWidth + 'px';
+    bubble.style.animationDuration = 10 + Math.random()*10 + 's';
+    document.body.appendChild(bubble);
+  }
+</script>
+
+<h1>Jade… Will you be my Galentine? 💖</h1>
+<h2>Because honestly, who else could be my partner-in-crime, my hype queen and my forever barbs girl? 💜✨</h2>
+
+<div class="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<div id="message"></div>
+
+<div id="photos-section" class="hidden">
+
+  <div class="photos">
+    <div class="photo-card">
+      <img src="jade.jpg" alt="Jade Graduation">
+      <p>Jade, I am super proud of the woman you are becoming. God blessed me with a pretty, hardworking, stress-free, amazing barbs girl 💕. Keep shining, queen 👑.</p>
+    </div>
+  </div>
+
+  <div id="final-note">
+    My best friend, my ride or die…  
+    I hope you see in yourself everything I see: beauty, strength, resilience and a heart that never stops loving.  
+    You’re a queen, a barbs girl who’s unstoppable and every day I am grateful to have you in my life.  
+    From your laughter to your wisdom, to your beautiful soul… you’re a gem and the world is lucky to know you.  
+    I love you so much and I will always celebrate YOU!!💜💖
+  </div>
+
+  <!-- Lyrics floating -->
+  <div class="lyric" style="left:10%;">"Love yours" – J. Cole</div>
+  <div class="lyric" style="left:70%;">"I’m a queen, baby" – Nicki Minaj</div>
+  <div class="lyric" style="left:40%;">"I’m on my worst behavior" – Drake</div>
+  <div class="lyric" style="left:80%;">"I’m a survivor, I’m not gonna give up" – Destiny’s Child</div>
+  <div class="lyric" style="left:20%;">"I’m a boss, I’m a leader, I pull up in my 2-seater" – Future</div>
+
+  <!-- Floating traits -->
+  <div id="extra-magic">
+  <div class="badge" style="left:5%; top:80%;">✨ Queen</div>
+  <div class="badge" style="left:25%; top:85%;">💖 Heart of Gold</div>
+  <div class="badge" style="left:50%; top:80%;">🎓 Future CEO</div>
+  <div class="badge" style="left:70%; top:85%;">🎶 Barbs & J. Cole Baddie</div>
+  <div class="badge" style="left:40%; top:75%;">🥂 Boujee & Unstoppable</div>
+</div>
+
+  <!-- VIP ribbon -->
+  <div id="vip-ribbon">Thank you for being YOU, Jade 💖✨</div>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const message = document.getElementById('message');
+const photosSection = document.getElementById('photos-section');
+
+let noClicks = 0;
+
+yesBtn.addEventListener('click', () => {
+    message.innerHTML = 'Yup! I knew you wouldn\'t say no 😆😘';
+    photosSection.classList.remove('hidden');
+    confettiEffect();
+});
+
+noBtn.addEventListener('click', () => {
+    noClicks++;
+    if (noClicks < 3) {
+        message.innerHTML = 'Girl, you can\'t be serious, you only have to press YES 🙄😂';
+        shakeButton(noBtn);
+    } else {
+        message.innerHTML = 'Seriously, Jade… press YES! 😆';
+        shakeButton(noBtn);
+    }
+});
+
+function shakeButton(btn) {
+    btn.style.transform = 'translateX(-10px)';
+    setTimeout(() => btn.style.transform = 'translateX(10px)', 100);
+    setTimeout(() => btn.style.transform = 'translateX(0)', 200);
+}
+
+// Confetti effect
+function confettiEffect() {
+    const colors = ['#ff69b4', '#ff1493', '#ffc0cb', '#ffe4e1'];
+    for(let i=0; i<100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = '-20px';
+        document.body.appendChild(confetti);
+
+        let fall = setInterval(() => {
+            let top = parseInt(confetti.style.top);
+            if(top > window.innerHeight) {
+                confetti.remove();
+                clearInterval(fall);
+            } else {
+                confetti.style.top = top + 5 + 'px';
+            }
+        }, 20);
+    }
+}
+</script>
+
+</body>
+</html>
